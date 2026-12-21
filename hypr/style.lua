@@ -20,7 +20,7 @@ hl.config({
             enabled = false,
             range = 32,
             render_power = 4,
-            ignore_window = true,
+--            ignore_window = true,
             color = "rgba(00000030)",
         },
         blur = {
@@ -35,7 +35,7 @@ hl.config({
             vibrancy = 0.0,
         },
     },
-    dwindle = { pseudotile = true, preserve_split = true },
+--    dwindle = { pseudotile = true, preserve_split = true },
 })
 
 -- était : bezier = myBezier, 0.05, 0.9, 0.1, 1.05

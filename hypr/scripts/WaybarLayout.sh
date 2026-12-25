@@ -5,7 +5,7 @@
 IFS=$'\n\t'
 
 # Define directories
-waybar_layouts="$HOME/.config/waybar/configs"
+waybar_layouts="$HOME/.config/waybar"
 waybar_config="$HOME/.config/waybar/config"
 SCRIPTSDIR="$HOME/.config/hypr/scripts"
 rofi_config="$HOME/.config/rofi/config-waybar-layout.rasi"
@@ -13,7 +13,15 @@ msg=' 🎌 NOTE: Some waybar LAYOUT NOT fully compatible with some STYLES'
 
 # Apply selected configuration
 apply_config() {
-    ln -sf "$waybar_layouts/$1" "$waybar_config"
+    local selected="$waybar_layouts/$1"
+    if [[ ! -f "$selected" ]]; then
+        echo "Error: Waybar configuration not found: $selected" >&2
+        return 1
+    fi
+    if [[ "$selected" -ef "$waybar_config" ]]; then
+        return
+    fi
+    ln -sf "$selected" "$waybar_config" || return
     "${SCRIPTSDIR}/Refresh.sh" &
 }
 
@@ -24,7 +32,9 @@ main() {
 
     # Build sorted list of available layouts
     mapfile -t options < <(
-        find -L "$waybar_layouts" -maxdepth 1 -type f -printf '%f\n' | sort
+        find -L "$waybar_layouts" -maxdepth 1 -type f \
+            ! -name '*.css' ! -name 'Modules*' ! -name 'UserModules' \
+            -printf '%f\n' | sort
     )
 
     # Mark and locate the active layout

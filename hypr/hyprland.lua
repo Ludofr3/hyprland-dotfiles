@@ -21,8 +21,6 @@ hl.env("HYPRCURSOR_SIZE", "24")
 -- ######### AUTOSTART #########
 hl.on("hyprland.start", function()
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-    hl.exec_cmd("sudo powertop --auto-tune")
-    hl.exec_cmd("hyprpaper")
     hl.exec_cmd("waybar")
     hl.exec_cmd('socat -u UNIX-CONNECT:/tmp/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock - | while read -r line; do [[ "$line" == workspace* ]] && ~/.config/hypr/bin/wallpaper-switcher.sh; done &')
     hl.exec_cmd("nm-applet --indicator")

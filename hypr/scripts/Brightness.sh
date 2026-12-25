@@ -6,19 +6,23 @@ step=2  # INCREASE/DECREASE BY THIS VALUE
 
 # Get current brightness as an integer (without %)
 get_brightness() {
-    brightnessctl -m | cut -d, -f4 | tr -d '%'
+    brightnessctl -m | cut -d, -f5 | tr -d '%'
 }
 
 # Change brightness and notify
 change_brightness() {
     local delta=$1
-    local current new icon
+    local current new
 
-    current=$(get_brightness)
+    current=$(get_brightness) || return
+    if [[ ! "$current" =~ ^[0-9]+$ ]]; then
+        echo "Error: could not determine current brightness." >&2
+        return 1
+    fi
     new=$((current + delta))
 
     # Clamp between 5 and 100
-    (( new < 0 )) && new=5
+    (( new < 5 )) && new=5
     (( new > 100 )) && new=100
 
     brightnessctl set "${new}%"

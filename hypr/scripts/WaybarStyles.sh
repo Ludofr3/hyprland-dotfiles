@@ -5,7 +5,7 @@
 IFS=$'\n\t'
 
 # Define directories
-waybar_styles="$HOME/.config/waybar/style"
+waybar_styles="$HOME/.config/waybar"
 waybar_style="$HOME/.config/waybar/style.css"
 SCRIPTSDIR="$HOME/.config/hypr/scripts"
 rofi_config="$HOME/.config/rofi/config-waybar-style.rasi"
@@ -13,7 +13,15 @@ msg=' 🎌 NOTE: Some waybar STYLES NOT fully compatible with some LAYOUTS'
 
 # Apply selected style
 apply_style() {
-    ln -sf "$waybar_styles/$1.css" "$waybar_style"
+    local selected="$waybar_styles/$1.css"
+    if [[ ! -f "$selected" ]]; then
+        echo "Error: Waybar style not found: $selected" >&2
+        return 1
+    fi
+    if [[ "$selected" -ef "$waybar_style" ]]; then
+        return
+    fi
+    ln -sf "$selected" "$waybar_style" || return
     "${SCRIPTSDIR}/Refresh.sh" &
 }
 

@@ -8,7 +8,6 @@ swayidle // recheck
 grim
 slurp
 waybar
-hyprpaper
 blueman
 pavucontrol
 tlp # power savings

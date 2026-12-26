@@ -19,13 +19,8 @@ hl.monitor({ output = "DP-1", mode = "preferred", position = "0x-1080", scale = 
 hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
 hl.env("XCURSOR_SIZE", "24")
 
--- Hyprcursor theme (if using .hlc format)
-hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Ice")
-hl.env("HYPRCURSOR_SIZE", "24")
-
 -- ######### AUTOSTART #########
 hl.on("hyprland.start", function()
-    hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 24")
     hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE HYPRLAND_INSTANCE_SIGNATURE")
     hl.exec_cmd('systemctl --user start awww.service')
     hl.exec_cmd('for i in $(seq 1 30); do awww query >/dev/null 2>&1 && break; sleep 0.1; done; awww query >/dev/null 2>&1 || { echo "Error: awww.service did not become available" >&2; notify-send "Wallpaper" "AWWW daemon is unavailable" 2>/dev/null || true; exit 1; }')

@@ -4,7 +4,7 @@
 local terminal    = "kitty"
 local editor      = "code"
 local web         = "firefox"
-local fileManager = "dolphin"
+local fileManager = "nautilus --new-window"
 local menu        = "wofi --show drun"
 
 -- ######### MONITORS #########
@@ -20,12 +20,21 @@ hl.env("HYPRCURSOR_SIZE", "24")
 
 -- ######### AUTOSTART #########
 hl.on("hyprland.start", function()
-    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-    hl.exec_cmd("waybar")
-    hl.exec_cmd("awww-daemon & sleep 1; ~/.config/hypr/bin/wallpaper-switcher.sh")
-    hl.exec_cmd('socat -u UNIX-CONNECT:/tmp/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock - | while read -r line; do [[ "$line" == workspace* ]] && ~/.config/hypr/bin/wallpaper-switcher.sh; done &')
+    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE HYPRLAND_INSTANCE_SIGNATURE")
+    hl.exec_cmd('systemctl --user start awww.service')
+    hl.exec_cmd('for i in $(seq 1 30); do awww query >/dev/null 2>&1 && break; sleep 0.1; done; awww query >/dev/null 2>&1 || { echo "Error: awww.service did not become available" >&2; notify-send "Wallpaper" "AWWW daemon is unavailable" 2>/dev/null || true; exit 1; }')
+    hl.exec_cmd("~/.config/hypr/bin/wallpaper-switcher.sh")
+    hl.exec_cmd("~/.config/hypr/scripts/waybar-session.sh")
     hl.exec_cmd("nm-applet --indicator")
     hl.exec_cmd("blueman-applet")
+end)
+
+-- Apply wallpapers through the native Lua event API. The event supplies the
+-- workspace object; regular workspace IDs are available as .id.
+hl.on("workspace.active", function(workspace)
+    if workspace and workspace.id then
+        hl.exec_cmd("~/.config/hypr/bin/wallpaper-switcher.sh " .. tostring(workspace.id))
+    end
 end)
 
 -- ######### RULES #########

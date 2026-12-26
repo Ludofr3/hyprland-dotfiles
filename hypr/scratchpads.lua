@@ -8,18 +8,12 @@ hl.bind(mainMod .. " + D", hl.dsp.workspace.toggle_special("discord"))
 hl.window_rule({ name = "discord-special", match = { class = "^(.*discord.*)$" }, workspace = "special:discord" })
 hl.window_rule({ name = "webcord-special", match = { class = "^(.*WebCord.*)$" }, workspace = "special:discord" })
 
--- Spotify
-hl.workspace_rule({ workspace = "special:spotify", gaps_out = 50 })
-hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("spotify"))
-hl.window_rule({ name = "spotify-special", match = { class = "^(.*Spotify.*)$" }, workspace = "special:spotify" })
-
 -- Terminal flottant
 hl.workspace_rule({ workspace = "special:scratchterm", gaps_out = 50 })
 hl.bind(mainMod .. " + T", hl.dsp.workspace.toggle_special("scratchterm"))
 
 local workspace_apps = {
     ["special:discord"] = "webcord",
-    ["special:spotify"] = "spotify",
     ["special:scratchterm"] = terminal,
 }
 

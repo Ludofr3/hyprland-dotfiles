@@ -1,6 +1,11 @@
 # install with pacman :
 brightnessctl
 nmtui
+nautilus
+rofi
+jq
+util-linux # provides flock
+playerctl
 pipewire
 wireplumber
 swaylock // recheck
@@ -25,8 +30,6 @@ matugen-bin
 tlpui
 
 # others 
-spotify-launcher
-https://community.spotify.com/t5/Desktop-Linux/Guide-Play-Spotify-links-in-running-client/td-p/4647308
 ### vpn
 wireguard-tools
 wireguird

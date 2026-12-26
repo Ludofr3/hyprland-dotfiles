@@ -1,72 +1,54 @@
 #!/usr/bin/env bash
-# /* ---- 💫 https://github.com/JaKooLit 💫 ---- */  ##
-# Script for waybar styles
 
-IFS=$'\n\t'
+set -euo pipefail
 
-# Define directories
-waybar_styles="$HOME/.config/waybar"
-waybar_style="$HOME/.config/waybar/style.css"
-SCRIPTSDIR="$HOME/.config/hypr/scripts"
-rofi_config="$HOME/.config/rofi/config-waybar-style.rasi"
-msg=' 🎌 NOTE: Some waybar STYLES NOT fully compatible with some LAYOUTS'
+xdg_config_home=${XDG_CONFIG_HOME:-"$HOME/.config"}
+xdg_state_home=${XDG_STATE_HOME:-"$HOME/.local/state"}
+waybar_styles="$xdg_config_home/waybar/styles"
+waybar_style="$xdg_state_home/waybar/style.css"
+script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+rofi_config="$xdg_config_home/rofi/config-waybar-style.rasi"
 
-# Apply selected style
-apply_style() {
-    local selected="$waybar_styles/$1.css"
-    if [[ ! -f "$selected" ]]; then
-        echo "Error: Waybar style not found: $selected" >&2
-        return 1
-    fi
-    if [[ "$selected" -ef "$waybar_style" ]]; then
-        return
-    fi
-    ln -sf "$selected" "$waybar_style" || return
-    "${SCRIPTSDIR}/Refresh.sh" &
-}
-
-main() {
-    # resolve current symlink and strip .css
-    current_target=$(readlink -f "$waybar_style")
-    current_name=$(basename "$current_target" .css)
-
-    # gather all style names (without .css) into an array
-    mapfile -t options < <(
-        find -L "$waybar_styles" -maxdepth 1 -type f -name '*.css' \
-            -exec basename {} .css \; \
-            | sort
-    )
-
-    # mark the active style and record its index
-    default_row=0
-    MARKER="👉"
-    for i in "${!options[@]}"; do
-        if [[ "${options[i]}" == "$current_name" ]]; then
-            options[i]="$MARKER ${options[i]}"
-            default_row=$i
-            break
-        fi
-    done
-
-    # launch rofi with the annotated list and pre‑selected row
-    choice=$(printf '%s\n' "${options[@]}" \
-        | rofi -i -dmenu \
-               -config "$rofi_config" \
-               -mesg "$msg" \
-               -selected-row "$default_row"
-    )
-
-    [[ -z "$choice" ]] && { echo "No option selected. Exiting."; exit 0; }
-
-    # remove annotation and apply
-    choice=${choice# $MARKER}
-    apply_style "$choice"
-}
-
-# Kill Rofi if already running before execution
-if pgrep -x "rofi" >/dev/null; then
-    pkill rofi
-    #exit 0
+if [[ ! -d "$waybar_styles" ]]; then
+    echo "Error: Waybar styles directory not found: $waybar_styles" >&2
+    exit 1
+fi
+if [[ ! -f "$rofi_config" ]]; then
+    echo "Error: Rofi style configuration not found: $rofi_config" >&2
+    exit 1
 fi
 
-main
+current_name=""
+if [[ -L "$waybar_style" ]]; then
+    current_name=$(basename "$(readlink "$waybar_style")")
+fi
+
+mapfile -t options < <(find "$waybar_styles" -mindepth 1 -maxdepth 1 -type f -name '*.css' -printf '%f\n' | sort)
+if [[ ${#options[@]} -eq 0 ]]; then
+    echo "Error: no Waybar styles found in $waybar_styles" >&2
+    exit 1
+fi
+
+marker='👉'
+default_row=0
+for i in "${!options[@]}"; do
+    if [[ "${options[i]}" == "$current_name" ]]; then
+        options[i]="$marker ${options[i]}"
+        default_row=$i
+        break
+    fi
+done
+
+choice=$(printf '%s\n' "${options[@]}" | rofi -i -dmenu -config "$rofi_config" -selected-row "$default_row")
+[[ -z "$choice" ]] && exit 0
+choice=${choice#"$marker "}
+
+selected="$waybar_styles/$choice"
+if [[ ! -f "$selected" ]]; then
+    echo "Error: Waybar style does not exist: $choice" >&2
+    exit 1
+fi
+
+mkdir -p "$(dirname "$waybar_style")"
+ln -sfn "$selected" "$waybar_style"
+"$script_dir/Refresh.sh"

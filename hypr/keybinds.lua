@@ -5,8 +5,7 @@ local mainMod = "SUPER"
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd("kitty"))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("code"))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("firefox"))
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("blender"))
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("dolphin"))
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("nautilus --new-window"))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("wofi --show drun"))
 
 -- Fenêtres
@@ -58,7 +57,7 @@ hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(lock))
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("hyprpanel toggleWindow bar-0"))
 
 -- Toggle waybar
-hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("~/.config/hypr/scripts/toogleWaybar.sh"))
+hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("~/.config/hypr/scripts/toggleWaybar.sh"))
 
 -- Alt-tab (hyprswitch, à réinstaller : voir section 3)
 hl.bind("ALT + TAB", hl.dsp.exec_cmd("hyprswitch simple --sort-recent"))

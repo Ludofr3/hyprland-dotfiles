@@ -5,11 +5,11 @@
 //* --- 👍 designed by https://github.com/Krautt  👍 --- */
 {
     "include": [
-        "$HOME/.config/waybar/Modules",
-        "$HOME/.config/waybar/ModulesWorkspaces",
-        "$HOME/.config/waybar/ModulesCustom",
-        "$HOME/.config/waybar/ModulesGroups",
-        "$HOME/.config/waybar/UserModules",
+        "$HOME/.config/waybar/modules/standard.jsonc",
+        "$HOME/.config/waybar/workspaces/workspaces.jsonc",
+        "$HOME/.config/waybar/custom/custom.jsonc",
+        "$HOME/.config/waybar/groups/groups.jsonc",
+        "$HOME/.config/waybar/custom/user-modules.jsonc",
     ],
     "layer": "top",
     //"mode": "hide",

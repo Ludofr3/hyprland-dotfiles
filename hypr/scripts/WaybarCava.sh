@@ -23,9 +23,11 @@ RUNTIME_DIR="${XDG_RUNTIME_DIR:-/tmp}"
 pidfile="$RUNTIME_DIR/waybar-cava.pid"
 if [[ -f "$pidfile" ]]; then
   oldpid="$(cat "$pidfile" || true)"
-  if [[ -n "$oldpid" ]] && kill -0 "$oldpid" 2>/dev/null; then
-    kill "$oldpid" 2>/dev/null || true
-    sleep 0.1 || true
+  if [[ "$oldpid" =~ ^[0-9]+$ ]] && kill -0 "$oldpid" 2>/dev/null; then
+    if [[ -r "/proc/$oldpid/cmdline" ]] && tr '\0' ' ' <"/proc/$oldpid/cmdline" | grep -q cava; then
+      kill "$oldpid" 2>/dev/null || true
+      sleep 0.1 || true
+    fi
   fi
 fi
 printf '%d' $$ >"$pidfile"

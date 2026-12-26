@@ -4,12 +4,12 @@ local mainMod = "SUPER"
 -- Lancer des applis
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd("kitty"))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("code"))
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("firefox"))
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("brave"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("nautilus --new-window"))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("wofi --show drun"))
 
 -- Fenêtres
-hl.bind(mainMod .. " + C",         hl.dsp.window.close())                        -- était killactive
+hl.bind(mainMod .. " + SHIFT + Q",         hl.dsp.window.close())                        -- était killactive
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 hl.bind(mainMod .. " + F",         hl.dsp.window.fullscreen({ mode = "maximized" })) -- était fullscreen, 1
 hl.bind(mainMod .. " + CTRL + F",  hl.dsp.window.float({ action = "toggle" }))   -- était togglefloating
@@ -58,6 +58,9 @@ hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("hyprpanel toggleWindow bar-0
 
 -- Toggle waybar
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("~/.config/hypr/scripts/toggleWaybar.sh"))
+
+-- Reload Hyprland configuration
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("hyprctl reload"))
 
 -- Alt-tab (hyprswitch, à réinstaller : voir section 3)
 hl.bind("ALT + TAB", hl.dsp.exec_cmd("hyprswitch simple --sort-recent"))

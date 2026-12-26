@@ -14,6 +14,7 @@ tlp # power savings
 
 
 # install with yay
+awww-git # wallpaper daemon and workspace wallpaper switching
 swaylock-effects-git
 webcord // this discord distribution works better with hyprland (notably screen sharing)
 hyprswitch // alt tabs

@@ -25,5 +25,9 @@ if [[ -v "wallpapers[$current_workspace]" ]]; then
         echo "Error: wallpaper file not found: $wallpaper" >&2
         exit 1
     fi
+    if ! command -v awww >/dev/null 2>&1; then
+        echo "Error: awww is not installed or not available in PATH." >&2
+        exit 1
+    fi
     awww img "$wallpaper" --transition-type wipe --transition-duration 0.3
 fi

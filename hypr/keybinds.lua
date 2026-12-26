@@ -23,8 +23,8 @@ for _, d in ipairs({ "left", "right", "up", "down" }) do
     hl.bind(mainMod .. " + CTRL + " .. d, hl.dsp.window.move({ direction = d }))
 end
 
--- Workspaces F1..F12
-for i = 1, 12 do
+-- Workspaces F1..F11
+for i = 1, 11 do
     hl.bind(mainMod .. " + F" .. i,         hl.dsp.focus({ workspace = i }))
     hl.bind(mainMod .. " + SHIFT + F" .. i, hl.dsp.window.move({ workspace = i }))
 end
